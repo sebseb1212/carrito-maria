@@ -20,6 +20,7 @@ function Login() {
 
       if (res.data.success) {
         localStorage.setItem("token", res.data.token);
+        localStorage.setItem("rol", res.data.rol);
         navigate("/inicio");
       } else {
         alert("Usuario o contraseña incorrectos");

@@ -1,6 +1,5 @@
 const express = require("express");
 const cors = require("cors");
-const session = require("express-session");
 require("dotenv").config();
 
 const app = express();
@@ -12,15 +11,6 @@ app.use(cors({
 }));
 
 app.use(express.json());
-
-app.use(session({
-  secret: "mi_secreto",
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    secure: false
-  }
-}));
 
 app.use(rutas);
 

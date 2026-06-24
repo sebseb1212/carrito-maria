@@ -7,7 +7,7 @@ function verificarToken(req, res, next) {
     return res.status(401).json({ error: "Token requerido" });
   }
 
-  const token = authHeader.split(" ")[1]; // Saca el token del "Bearer TOKEN"
+  const token = authHeader.split(" ")[1];
 
   jwt.verify(token, process.env.JWT_SECRET || "secreto", (err, usuario) => {
     if (err) {

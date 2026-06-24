@@ -5,6 +5,7 @@ function CerrarSesion() {
 
   const cerrar = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("rol");
     alert("Sesión cerrada");
     navigate("/");
   };
