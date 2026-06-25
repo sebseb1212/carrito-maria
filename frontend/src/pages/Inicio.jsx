@@ -10,12 +10,17 @@ function Inicio() {
       <h1>Bienvenido al sistema</h1>
       <p>Rol: {rol}</p>
 
-      <button onClick={() => navigate("/usuarios")}>
-        Ir a gestión de usuarios
+      {rol === "admin" && (
+        <button onClick={() => navigate("/usuarios")}>
+          Gestión de usuarios
+        </button>
+      )}
+
+      <button onClick={() => navigate("/tienda")}>
+        Ir a la tienda
       </button>
 
       <br /><br />
-
       <CerrarSesion />
     </div>
   );

@@ -4,6 +4,7 @@ require("dotenv").config();
 
 const app = express();
 const rutas = require("./routes/routers");
+const carritoRoutas = require("./routes/carritoRoutes");
 
 app.use(cors({
   origin: "http://localhost:5173",
@@ -13,6 +14,7 @@ app.use(cors({
 app.use(express.json());
 
 app.use(rutas);
+app.use(carritoRoutas);
 
 app.listen(process.env.PORT, () => {
   console.log("Servidor corriendo en puerto " + process.env.PORT);

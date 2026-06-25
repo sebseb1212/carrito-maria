@@ -21,6 +21,7 @@
   --radius-xl:   28px;
 }
 
+/* ─── FONDO ─── */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 15px;
@@ -65,6 +66,7 @@ body::before {
   text-align: center;
 }
 
+/* ─── PANEL GLASS ─── */
 .container {
   background: rgba(8, 28, 72, 0.68);
   backdrop-filter: blur(24px) saturate(1.8);
@@ -97,6 +99,7 @@ body::before {
   pointer-events: none;
 }
 
+/* ─── TIPOGRAFÍA ─── */
 h1 {
   font-size: 30px;
   font-weight: 700;
@@ -122,6 +125,7 @@ h2 {
   font-weight: 600;
   color: var(--text-mid);
   margin-bottom: 14px;
+  margin-top: 24px;
 }
 
 p {
@@ -130,6 +134,7 @@ p {
   margin-bottom: 8px;
 }
 
+/* ─── INPUTS ─── */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -163,6 +168,7 @@ input:focus {
     inset 0 2px 6px rgba(0, 10, 50, 0.3);
 }
 
+/* ─── BOTONES ─── */
 button {
   display: inline-flex;
   align-items: center;
@@ -213,6 +219,7 @@ button:active {
     inset 0 2px 6px rgba(0,10,50,0.3);
 }
 
+/* Botón secundario (2do en .acciones) */
 .acciones button:nth-child(2) {
   background: linear-gradient(180deg, #2a5080 0%, #1a3560 48%, #112548 100%);
   color: #c0dcf5;
@@ -227,6 +234,7 @@ button:active {
   color: #d8eeff;
 }
 
+/* Botón peligro / eliminar */
 .acciones button:nth-child(3),
 button.btn-danger {
   background: linear-gradient(180deg, #d86060 0%, #a82020 48%, #881818 100%);
@@ -246,6 +254,7 @@ button.btn-danger:hover {
     inset 0 -1px 0 rgba(60,0,0,0.4);
 }
 
+/* Botón volver / outline */
 button:first-child:not(.acciones button) {
   background: rgba(10, 35, 90, 0.6);
   color: var(--accent);
@@ -262,6 +271,7 @@ button:first-child:not(.acciones button):hover {
   color: #a0d8ff;
 }
 
+/* ─── BARRA DE ACCIONES ─── */
 .acciones {
   display: flex;
   gap: 10px;
@@ -281,6 +291,7 @@ button:first-child:not(.acciones button):hover {
   max-width: 180px;
 }
 
+/* ─── FORMULARIO ─── */
 .form {
   background: rgba(5, 20, 65, 0.55);
   border: 1px solid rgba(60, 120, 220, 0.25);
@@ -298,6 +309,7 @@ button:first-child:not(.acciones button):hover {
   margin: 8px 0;
 }
 
+/* ─── LISTA GENERAL ─── */
 div > ul {
   list-style: none;
   padding: 0;
@@ -320,8 +332,8 @@ div > ul li {
     0 2px 8px rgba(0, 8, 40, 0.35),
     inset 0 1px 0 rgba(80,150,255,0.1);
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 div > ul li:hover {
@@ -336,8 +348,8 @@ div > ul li strong {
   border-radius: 20px;
   font-weight: 700;
   letter-spacing: 0.4px;
-  margin-left: auto;
   flex-shrink: 0;
+  align-self: flex-start;
 }
 
 div > ul li strong:not(:empty) {
@@ -346,6 +358,7 @@ div > ul li strong:not(:empty) {
   border: 1px solid rgba(80, 160, 255, 0.35);
 }
 
+/* ─── BÚSQUEDA ─── */
 div > input[placeholder*="Buscar"],
 div > div > input[placeholder*="Buscar"] {
   width: 100%;
@@ -358,6 +371,7 @@ div > div > input[placeholder*="Buscar"] {
     rgba(15, 45, 100, 0.7);
 }
 
+/* ─── MENSAJES ─── */
 p:not(:empty) {
   display: inline-block;
   margin: 12px auto;
@@ -370,33 +384,179 @@ p:not(:empty) {
   border: 1px solid rgba(60, 180, 100, 0.3);
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track {
-  background: rgba(5, 15, 50, 0.4);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3a7fc1, #0d3d7a);
-  border-radius: 3px;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 600px) {
-  .container {
-    padding: 28px 20px;
-    margin: 20px 12px;
-    border-radius: var(--radius-lg);
-  }
-  h1 { font-size: 22px; }
-  .acciones { flex-direction: column; align-items: stretch; }
-  .acciones button { max-width: 100%; }
-  input { width: 100%; max-width: 100%; }
+/* ─── TIENDA — PRODUCTO CARD ─── */
+.producto-card {
+  background: rgba(10, 30, 80, 0.6);
+  border: 1px solid rgba(60, 120, 220, 0.25);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  box-shadow:
+    0 2px 8px rgba(0, 8, 40, 0.35),
+    inset 0 1px 0 rgba(80,150,255,0.1);
 }
 
+.producto-card:hover {
+  background: rgba(15, 40, 100, 0.75);
+  border-color: rgba(90, 180, 240, 0.4);
+  transform: translateY(-2px);
+}
+
+.producto-card .producto-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.producto-card .producto-nombre {
+  font-size: 15px;
+  font-weight: 600;
+  color: #eaf4ff;
+}
+
+.producto-card .producto-precio {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.producto-card .producto-stock {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.producto-card .producto-acciones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.producto-card .producto-acciones input {
+  width: 70px;
+  margin: 0;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+/* ─── TIENDA — BOTÓN QUITAR (rojo pequeño) ─── */
+.btn-quitar {
+  background: linear-gradient(180deg, #d86060 0%, #a82020 48%, #881818 100%) !important;
+  color: #ffe8e8 !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  box-shadow:
+    0 3px 10px rgba(120, 20, 20, 0.45),
+    inset 0 1px 0 rgba(255,160,160,0.25),
+    inset 0 -1px 0 rgba(60,0,0,0.35) !important;
+}
+
+.btn-quitar:hover {
+  background: linear-gradient(180deg, #e07070 0%, #b82828 48%, #982020 100%) !important;
+}
+
+/* ─── TIENDA — BOTÓN EDITAR (gris-azul pequeño) ─── */
+.btn-editar {
+  background: linear-gradient(180deg, #2a5080 0%, #1a3560 48%, #112548 100%) !important;
+  color: #c0dcf5 !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+}
+
+.btn-editar:hover {
+  background: linear-gradient(180deg, #345a8c 0%, #1e3d6e 48%, #152e58 100%) !important;
+  color: #d8eeff !important;
+}
+
+/* ─── TIENDA — CARRITO ITEM ─── */
+.carrito-item {
+  background: rgba(5, 25, 70, 0.7);
+  border: 1px solid rgba(60, 120, 220, 0.3);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  transition: background 0.15s, border-color 0.15s;
+  box-shadow:
+    0 2px 8px rgba(0, 8, 40, 0.4),
+    inset 0 1px 0 rgba(80,150,255,0.08);
+}
+
+.carrito-item:hover {
+  background: rgba(10, 35, 90, 0.8);
+  border-color: rgba(90, 180, 240, 0.35);
+}
+
+.carrito-item .item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.carrito-item .item-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #eaf4ff;
+}
+
+.carrito-item .item-subtotal {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.carrito-item .item-controles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carrito-item .item-controles input {
+  width: 64px;
+  margin: 0;
+  padding: 7px 10px;
+  text-align: center;
+}
+
+/* ─── TIENDA — TOTAL ─── */
+.carrito-total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 14px 4px 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #eaf4ff;
+  border-top: 1px solid rgba(80, 150, 255, 0.2);
+  margin-top: 8px;
+}
+
+.carrito-total span {
+  color: var(--accent);
+  font-size: 20px;
+  margin-left: 8px;
+}
+
+/* ─── TIENDA — CARRITO VACÍO ─── */
+.carrito-vacio {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(5, 20, 60, 0.35) !important;
+  border: 1px dashed rgba(60, 120, 220, 0.25) !important;
+  border-radius: var(--radius-md);
+}
+
+/* ─── SELECT ─── */
 select {
   display: block;
   width: 80%;
@@ -426,4 +586,36 @@ select:focus {
   box-shadow:
     0 0 0 3px rgba(90, 180, 240, 0.22),
     inset 0 2px 6px rgba(0, 10, 50, 0.3);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track {
+  background: rgba(5, 15, 50, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a7fc1, #0d3d7a);
+  border-radius: 3px;
+}
+
+/* ─── ANIMACIÓN ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .container {
+    padding: 28px 20px;
+    margin: 20px 12px;
+    border-radius: var(--radius-lg);
+  }
+  h1 { font-size: 22px; }
+  .acciones { flex-direction: column; align-items: stretch; }
+  .acciones button { max-width: 100%; }
+  input { width: 100%; max-width: 100%; }
+  .carrito-item { flex-direction: column; align-items: flex-start; }
+  .producto-card .producto-acciones { flex-direction: column; align-items: flex-start; }
 }

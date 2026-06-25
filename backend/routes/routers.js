@@ -12,10 +12,8 @@ const {
   actualizarUsuario
 } = require("../controllers/controller");
 
-// GET
-router.get("/usuarios", verificarToken, obtenerUsuarios);
-
-// POST, PUT, DELETE 
+//admin
+router.get("/usuarios", verificarToken, verificarAdmin, obtenerUsuarios);
 router.post("/usuarios", verificarToken, verificarAdmin, crearUsuario);
 router.put("/usuarios/:id", verificarToken, verificarAdmin, actualizarUsuario);
 router.delete("/usuarios/:id", verificarToken, verificarAdmin, eliminarUsuario);
@@ -34,31 +32,31 @@ router.post("/login", (req, res) => {
     (err, result) => {
       if (err) return res.status(500).json({ error: "Error servidor" });
 
-      if (result.length > 0) {
-        const usuarioEncontrado = result[0];
-        const token = jwt.sign(
-          {
-            id: usuarioEncontrado.id,
-            nombre: usuarioEncontrado.nombre,
-            rol: usuarioEncontrado.rol
-          },
-          process.env.JWT_SECRET || "secreto",
-          { expiresIn: "2h" }
-        );
-
-        return res.json({
-          success: true,
-          token,
-          rol: usuarioEncontrado.rol
-        });
+      if (result.length === 0) {
+        return res.status(401).json({ success: false, message: "Datos incorrectos" });
       }
 
-      return res.status(401).json({ success: false, message: "Datos incorrectos" });
+      const usuarioEncontrado = result[0];
+
+      const token = jwt.sign(
+        {
+          id: usuarioEncontrado.id,
+          nombre: usuarioEncontrado.nombre,
+          rol: usuarioEncontrado.rol
+        },
+        process.env.JWT_SECRET || "secreto",
+        { expiresIn: "2h" }
+      );
+
+      return res.json({
+        success: true,
+        token,
+        rol: usuarioEncontrado.rol
+      });
     }
   );
 });
 
-// LOGOUT
 router.post("/logout", (req, res) => {
   res.json({ success: true, message: "Sesión cerrada" });
 });
