@@ -11,27 +11,27 @@ function agregarAlCarrito(req, res) {
     return res.status(400).json({ mensaje: "La cantidad debe ser mayor a 0" });
   }
 
-  // PASO 1: buscar si el usuario tiene un pedido pendiente
+  // busca pedido pendiente
   carritoService.buscarPedidoPendiente(idUsuario, (err, pedidos) => {
     if (err) return res.status(500).json({ mensaje: "Error al buscar pedido" });
 
     if (pedidos.length > 0) {
-      // Ya tiene pedido pendiente, usar ese
+      // en el caso si hay pedido pendiente, usar ese
       const idPedido = pedidos[0].idPedido;
 
-      // PASO 2: verificar si el producto ya está en el carrito
+      // verefico si el producto ya está en el carrito
       carritoService.buscarProductoEnCarrito(idPedido, idProducto, (err, items) => {
         if (err) return res.status(500).json({ mensaje: "Error al verificar carrito" });
 
         if (items.length > 0) {
-          // PASO 3A: el producto ya existe → solo sumar cantidad
+          // si el producto ya existe,solo sumo la cantidad
           const idDetalle = items[0].idDetalle;
           carritoService.sumarCantidad(idDetalle, cantidad, (err) => {
             if (err) return res.status(500).json({ mensaje: "Error al actualizar cantidad" });
             res.status(200).json({ mensaje: "Cantidad actualizada en el carrito" });
           });
         } else {
-          // PASO 3B: el producto no existe → insertar nueva fila
+          // si el producto no existe, lo agrego al carrito
           carritoService.agregarDetalle(idPedido, idProducto, cantidad, (err) => {
             if (err) return res.status(500).json({ mensaje: "Error al agregar producto al carrito" });
             res.status(200).json({ mensaje: "Producto agregado al carrito correctamente" });
@@ -40,7 +40,7 @@ function agregarAlCarrito(req, res) {
       });
 
     } else {
-      // No tiene pedido pendiente → crear uno nuevo y agregar el producto
+      // creo uno nuevo pedido pendiente y agrego el producto, si no hay
       carritoService.crearPedido(idUsuario, (err, resultado) => {
         if (err) return res.status(500).json({ mensaje: "Error al crear pedido" });
         const idPedido = resultado.insertId;

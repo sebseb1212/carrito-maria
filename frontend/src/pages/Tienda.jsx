@@ -57,7 +57,6 @@ function Tienda() {
     try {
       const res = await addAlCarrito(idProducto, cantidad);
       mostrarMensaje(res.data.mensaje);
-      // Resetear input a 1 después de agregar
       setCantidades((prev) => ({ ...prev, [idProducto]: 1 }));
       cargarCarrito();
     } catch {
@@ -125,7 +124,7 @@ function Tienda() {
 
       {mensaje && <p>{mensaje}</p>}
 
-      {/* PANEL ADMIN */}
+      {/* ventana hecha para el admin*/}
       {esAdmin && (
         <div className="acciones">
           <button onClick={() => setAccionProd("crear")}>+ Nuevo producto</button>
@@ -145,7 +144,7 @@ function Tienda() {
         </div>
       )}
 
-      {/* LISTA DE PRODUCTOS */}
+      {/* list del producto */}
       <h2>Productos disponibles</h2>
       <ul>
         {productos.map((p) => (
@@ -181,7 +180,7 @@ function Tienda() {
         ))}
       </ul>
 
-      {/* CARRITO — cantidad viene de la DB, no es editable */}
+      {/* CARRITO */}
       <h2>Mi carrito</h2>
       {carrito.length === 0 ? (
         <p className="carrito-vacio">El carrito está vacío</p>
